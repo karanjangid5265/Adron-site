@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adron Salon — South Bopal, Ahmedabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosewood: #2B1518;
+    --rosewood-deep: #1E0F11;
+    --ivory: #F7EFE9;
+    --ivory-dim: #EFE3DA;
+    --gold: #C7A15A;
+    --gold-soft: #E4CB98;
+    --blush: #D98B90;
+    --text-light: #F5E9E2;
+    --text-muted: #C9B3AC;
+    --line: rgba(245,233,226,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--rosewood);
+    color:var(--text-light);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--gold); color:var(--rosewood-deep);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- Progress bar ---------- */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--gold),var(--blush));
+    z-index:9999; transition:width 0.1s ease-out;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    padding:22px 6%;
+    display:flex; align-items:center; justify-content:space-between;
+    transition:background 0.4s ease, padding 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(30,15,17,0.72);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    padding:14px 6%;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:1.5rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo span{color:var(--gold);}
+  nav.desktop-nav{display:flex; gap:36px; align-items:center;}
+  nav.desktop-nav a{
+    font-size:0.86rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--text-muted); position:relative; padding-bottom:4px;
+    transition:color 0.3s ease;
+  }
+  nav.desktop-nav a::after{
+    content:''; position:absolute; bottom:0; left:0; width:0; height:1px;
+    background:var(--gold); transition:width 0.3s ease;
+  }
+  nav.desktop-nav a:hover{color:var(--text-light);}
+  nav.desktop-nav a:hover::after{width:100%;}
+
+  .cta-btn{
+    font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase;
+    background:var(--gold); color:var(--rosewood-deep);
+    padding:12px 24px; border-radius:100px; font-weight:700;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.35s cubic-bezier(.2,.9,.3,1.3), box-shadow 0.35s ease, background 0.35s ease;
+    box-shadow:0 0 0 rgba(199,161,90,0);
+  }
+  .cta-btn:hover{
+    transform:translateY(-2px) scale(1.03);
+    box-shadow:0 10px 30px rgba(199,161,90,0.35);
+  }
+  .cta-ghost{
+    border:1px solid var(--line); color:var(--text-light);
+    padding:11px 22px; border-radius:100px; font-size:0.82rem;
+    letter-spacing:0.05em; text-transform:uppercase;
+    transition:border-color 0.3s ease, background 0.3s ease;
+  }
+  .cta-ghost:hover{ border-color:var(--gold); background:rgba(199,161,90,0.08); }
+
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1001;}
+  .burger span{width:24px; height:2px; background:var(--text-light); transition:all 0.35s ease;}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-nav{
+    position:fixed; inset:0; background:var(--rosewood-deep);
+    z-index:999; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:32px; transform:translateY(-100%); transition:transform 0.5s cubic-bezier(.7,0,.2,1);
+  }
+  .mobile-nav.open{transform:translateY(0);}
+  .mobile-nav a{font-family:'Fraunces',serif; font-size:1.8rem;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh; position:relative; display:flex; align-items:center;
+    padding:0 6%;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 15%, rgba(217,139,144,0.20), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 85%, rgba(199,161,90,0.16), transparent 60%),
+      var(--rosewood);
+    overflow:hidden;
+  }
+  .hero-noise{
+    position:absolute; inset:0; opacity:0.045; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-arch{
+    position:absolute; right:6%; top:50%; transform:translateY(-50%);
+    width:min(38vw,460px); height:min(56vw,640px);
+    border:1px solid var(--line); border-radius:50% 50% 6px 6px / 30% 30% 6px 6px;
+    opacity:0.5;
+  }
+  .hero-arch.a2{
+    width:min(30vw,370px); height:min(46vw,520px);
+    right:calc(6% + 40px); top:calc(50% + 24px);
+    opacity:0.3;
+  }
+  .hero-content{position:relative; z-index:2; max-width:760px; padding-top:80px;}
+  .eyebrow{
+    display:flex; align-items:center; gap:10px; margin-bottom:26px;
+    font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-soft);
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.4; transform:scale(1.4);}}
+
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,5.2rem);
+    line-height:1.02;
+    color:var(--text-light);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold-soft); font-weight:400;
+  }
+  .hero p.sub{
+    margin-top:26px; font-size:1.1rem; line-height:1.7; color:var(--text-muted);
+    max-width:520px;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:42px; flex-wrap:wrap;}
+
+  .rating-float{
+    position:absolute; right:6%; bottom:14%; z-index:3;
+    background:rgba(247,239,233,0.06);
+    border:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    border-radius:20px; padding:22px 26px;
+    animation:float 5s ease-in-out infinite;
+    min-width:200px;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+  .rating-float .stars{color:var(--gold); font-size:1.1rem; letter-spacing:2px;}
+  .rating-float .num{font-family:'Fraunces',serif; font-size:2.2rem; margin:6px 0 2px;}
+  .rating-float .lbl{font-size:0.78rem; color:var(--text-muted); letter-spacing:0.04em;}
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:6%; z-index:2;
+    display:flex; align-items:center; gap:10px; font-size:0.75rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);
+  }
+  .scroll-cue .line{width:1px; height:36px; background:var(--line); position:relative; overflow:hidden;}
+  .scroll-cue .line::after{
+    content:''; position:absolute; top:-40%; left:0; width:100%; height:40%;
+    background:var(--gold); animation:scrollline 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollline{0%{top:-40%;} 100%{top:100%;}}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(36px); transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .stagger > *{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .stagger.in > *{opacity:1; transform:translateY(0);}
+  .stagger.in > *:nth-child(1){transition-delay:0.05s;}
+  .stagger.in > *:nth-child(2){transition-delay:0.15s;}
+  .stagger.in > *:nth-child(3){transition-delay:0.25s;}
+  .stagger.in > *:nth-child(4){transition-delay:0.35s;}
+  .stagger.in > *:nth-child(5){transition-delay:0.45s;}
+  .stagger.in > *:nth-child(6){transition-delay:0.55s;}
+
+  section{padding:120px 6%; position:relative;}
+  .section-tag{
+    font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:18px; display:block;
+  }
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem); color:var(--text-light);}
+  .section-head p{margin-top:18px; color:var(--text-muted); font-size:1.05rem; line-height:1.7;}
+
+  /* ---------- Stats ---------- */
+  .stats-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:64px 6%; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .stat h3{font-size:clamp(2.2rem,4vw,3.4rem); color:var(--gold-soft);}
+  .stat p{margin-top:8px; font-size:0.85rem; letter-spacing:0.04em; color:var(--text-muted); text-transform:uppercase;}
+
+  /* ---------- Services menu (signature element) ---------- */
+  .menu-section{background:var(--ivory); color:var(--rosewood);}
+  .menu-section .section-tag{color:#9C6A3E;}
+  .menu-section .section-head p{color:#6E5951;}
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px 80px;}
+  .menu-cat{border-top:1px solid rgba(43,21,24,0.15); padding-top:22px;}
+  .menu-cat h3{
+    font-size:1.3rem; margin-bottom:22px; display:flex; align-items:baseline; gap:12px;
+  }
+  .menu-cat h3 .idx{font-family:'Manrope',sans-serif; font-size:0.75rem; color:#B08654; letter-spacing:0.1em;}
+  .menu-item{
+    display:flex; align-items:baseline; gap:10px; padding:10px 0;
+    font-size:0.98rem; border-bottom:1px dotted rgba(43,21,24,0.18);
+    transition:padding-left 0.3s ease, color 0.3s ease;
+  }
+  .menu-item .leader{flex:1; overflow:hidden; white-space:nowrap; text-overflow:clip;}
+  .menu-item:hover{padding-left:8px; color:#9C6A3E;}
+  .menu-item span.name{white-space:nowrap;}
+
+  /* ---------- Visit smart / hours ---------- */
+  .visit-smart{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  .status-card{
+    background:rgba(247,239,233,0.05); border:1px solid var(--line); border-radius:24px;
+    padding:40px; position:relative; overflow:hidden;
+  }
+  .status-live{display:flex; align-items:center; gap:10px; margin-bottom:26px;}
+  .status-live .pulse-dot{width:9px; height:9px; border-radius:50%; background:#7FC29B; animation:pulse 2s ease-in-out infinite;}
+  .status-live span{font-size:0.85rem; letter-spacing:0.05em; color:var(--text-muted); text-transform:uppercase;}
+  .status-row{display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-size:0.98rem;}
+  .status-row:last-child{border-bottom:none;}
+  .status-row .lbl{color:var(--text-muted);}
+  .duration-bar{
+    margin-top:28px; height:6px; border-radius:100px; background:rgba(245,233,226,0.1); position:relative; overflow:hidden;
+  }
+  .duration-bar .fill{
+    position:absolute; left:8%; width:70%; top:0; bottom:0; border-radius:100px;
+    background:linear-gradient(90deg,var(--gold),var(--blush));
+  }
+  .duration-labels{display:flex; justify-content:space-between; margin-top:10px; font-size:0.75rem; color:var(--text-muted);}
+
+  /* ---------- Stylist spotlight ---------- */
+  .stylists{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .stylist-card{
+    border:1px solid var(--line); border-radius:22px; padding:34px 28px;
+    background:linear-gradient(160deg, rgba(245,233,226,0.05), transparent 60%);
+    transition:transform 0.4s cubic-bezier(.2,.8,.3,1.1), border-color 0.4s ease, background 0.4s ease;
+  }
+  .stylist-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(199,161,90,0.5);
+    background:linear-gradient(160deg, rgba(199,161,90,0.1), transparent 60%);
+  }
+  .stylist-card .mark{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:1.1rem; color:var(--gold-soft); margin-bottom:22px;
+  }
+  .stylist-card h3{font-size:1.3rem; margin-bottom:10px;}
+  .stylist-card p{color:var(--text-muted); font-size:0.95rem; line-height:1.7;}
+  .stylist-card .role{display:block; margin-top:16px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);}
+
+  /* ---------- Testimonials marquee ---------- */
+  .testimonial-section{overflow:hidden;}
+  .marquee-track{display:flex; gap:24px; width:max-content; animation:marquee 38s linear infinite;}
+  .testimonial-section:hover .marquee-track{animation-play-state:paused;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .t-card{
+    width:380px; flex-shrink:0; border:1px solid var(--line); border-radius:20px;
+    padding:30px; background:rgba(245,233,226,0.03);
+  }
+  .t-card .stars{color:var(--gold); letter-spacing:2px; margin-bottom:16px; font-size:0.95rem;}
+  .t-card p{font-size:1rem; line-height:1.7; color:var(--text-light);}
+  .t-card .who{margin-top:20px; font-size:0.82rem; color:var(--text-muted); letter-spacing:0.03em;}
+
+  /* ---------- Visit / contact ---------- */
+  .visit-section{
+    background:var(--rosewood-deep);
+    border-top:1px solid var(--line);
+  }
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;}
+  .addr-line{font-size:1.3rem; line-height:1.65; margin:26px 0 34px; color:var(--text-light);}
+  .contact-list{display:flex; flex-direction:column; gap:0;}
+  .contact-list .row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .contact-list .row .lbl{font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);}
+  .contact-list .row .val{font-family:'Fraunces',serif; font-size:1.15rem;}
+  .hours-table{width:100%; border-collapse:collapse;}
+  .hours-table tr{border-bottom:1px solid var(--line);}
+  .hours-table td{padding:14px 0; font-size:0.95rem;}
+  .hours-table td:first-child{color:var(--text-muted); text-transform:uppercase; font-size:0.78rem; letter-spacing:0.06em;}
+  .hours-table tr.today td{color:var(--gold-soft); font-weight:700;}
+
+  footer{
+    padding:50px 6%; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+    font-size:0.82rem; color:var(--text-muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    nav.desktop-nav, header .cta-ghost{display:none;}
+    .burger{display:flex;}
+    .stats-wrap{grid-template-columns:repeat(2,1fr);}
+    .menu-grid{grid-template-columns:1fr; gap:40px;}
+    .visit-smart, .visit-grid{grid-template-columns:1fr; gap:44px;}
+    .stylists{grid-template-columns:1fr;}
+    .hero-arch{display:none;}
+    .rating-float{right:6%; bottom:8%;}
+    section{padding:80px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header id="siteHeader">
+  <div class="logo">ADRON<span>·</span></div>
+  <nav class="desktop-nav">
+    <a href="#services">Services</a>
+    <a href="#stylists">Stylists</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div style="display:flex; gap:14px; align-items:center;">
+    <a href="tel:+917490007445" class="cta-ghost">074900 07445</a>
+    <a href="tel:+917490007445" class="cta-btn">Book a Chair →</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services">Services</a>
+  <a href="#stylists">Stylists</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#visit">Visit</a>
+  <a href="tel:+917490007445" class="cta-btn" style="font-family:'Manrope',sans-serif; margin-top:20px;">Call to Book</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-arch a1"></div>
+  <div class="hero-arch a2"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="dot"></span> South Bopal, Ahmedabad · Open until 9 PM</div>
+    <h1>The chair<br>South Bopal<br><em>keeps talking about.</em></h1>
+    <p class="sub">Hair, skin, bridal and grooming — under one roof on Orchid Center's ground floor. Trusted by 1,094 regulars and counting, rated 4.6 out of 5.</p>
+    <div class="hero-actions">
+      <a href="tel:+917490007445" class="cta-btn">Book a Chair →</a>
+      <a href="#services" class="cta-ghost">See the Menu</a>
+    </div>
+  </div>
+  <div class="rating-float">
+    <div class="stars">★★★★★</div>
+    <div class="num" id="ratingNum">4.6</div>
+    <div class="lbl">from 1,094 Google reviews</div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div> Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-wrap reveal">
+  <div class="stat"><h3 data-count="4.6" data-decimal="1">0</h3><p>Average Rating</p></div>
+  <div class="stat"><h3 data-count="1094">0</h3><p>Google Reviews</p></div>
+  <div class="stat"><h3 data-count="60" data-suffix="+">0</h3><p>Services Offered</p></div>
+  <div class="stat"><h3 data-count="240" data-suffix=" min">0</h3><p>Longest Visits Run</p></div>
+</div>
+
+<!-- SERVICES MENU -->
+<section class="menu-section" id="services">
+  <div class="section-head reveal">
+    <span class="section-tag">The Menu</span>
+    <h2>Everything, in one appointment.</h2>
+    <p>From a quick trim to full bridal preparation — the full list, grouped the way our chairs actually work.</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-cat reveal">
+      <h3><span class="idx">HAIR</span> Cut, Colour &amp; Care</h3>
+      <div class="menu-item"><span class="name">Haircut &amp; Children's Cuts</span></div>
+      <div class="menu-item"><span class="name">Hair Colouring &amp; Highlighting</span></div>
+      <div class="menu-item"><span class="name">Balayage &amp; Ombré</span></div>
+      <div class="menu-item"><span class="name">Keratin Treatments &amp; Straightening</span></div>
+      <div class="menu-item"><span class="name">Hair Spa &amp; Shampoo Care</span></div>
+      <div class="menu-item"><span class="name">Blow Dry &amp; Hairstyling</span></div>
+      <div class="menu-item"><span class="name">Braiding &amp; Hair Threading</span></div>
+    </div>
+
+    <div class="menu-cat reveal">
+      <h3><span class="idx">SKIN</span> Face &amp; Body Care</h3>
+      <div class="menu-item"><span class="name">Deep Cleansing &amp; Anti-Ageing Facials</span></div>
+      <div class="menu-item"><span class="name">Chemical &amp; Lactic Acid Peels</span></div>
+      <div class="menu-item"><span class="name">Acne Treatments</span></div>
+      <div class="menu-item"><span class="name">Manicure &amp; Pedicure</span></div>
+      <div class="menu-item"><span class="name">Full Body Massage &amp; Spa</span></div>
+      <div class="menu-item"><span class="name">Tanning</span></div>
+    </div>
+
+    <div class="menu-cat reveal">
+      <h3><span class="idx">BRIDAL</span> Make-Up &amp; Events</h3>
+      <div class="menu-item"><span class="name">Bridal Make-Up &amp; Services</span></div>
+      <div class="menu-item"><span class="name">Eye Make-Up &amp; Eyelash Enhancements</span></div>
+      <div class="menu-item"><span class="name">Wedding &amp; Event Preparation</span></div>
+      <div class="menu-item"><span class="name">Face Painting</span></div>
+      <div class="menu-item"><span class="name">Mobile Salon &amp; At-Home Booking</span></div>
+    </div>
+
+    <div class="menu-cat reveal">
+      <h3><span class="idx">GROOM</span> Hair Removal &amp; Grooming</h3>
+      <div class="menu-item"><span class="name">Eyebrow Threading, Shaping &amp; Lamination</span></div>
+      <div class="menu-item"><span class="name">Brazilian, Body &amp; Full-Leg Waxing</span></div>
+      <div class="menu-item"><span class="name">Underarm, Chest &amp; Back Waxing</span></div>
+      <div class="menu-item"><span class="name">Beard &amp; Facial Hair Grooming</span></div>
+      <div class="menu-item"><span class="name">Ear &amp; Neck Hair Removal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT SMART -->
+<section>
+  <div class="section-head reveal">
+    <span class="section-tag">Right Now</span>
+    <h2>Plan the visit that fits your day.</h2>
+  </div>
+  <div class="visit-smart reveal">
+    <div class="status-card">
+      <div class="status-live"><div class="pulse-dot"></div><span>Live status</span></div>
+      <div class="status-row"><span class="lbl">Right now</span><span>Less busy than usual</span></div>
+      <div class="status-row"><span class="lbl">Today's hours</span><span>Open · Closes 9 PM</span></div>
+      <div class="status-row"><span class="lbl">Typical visit</span><span>20 min – 4 hrs</span></div>
+      <div class="duration-bar"><div class="fill"></div></div>
+      <div class="duration-labels"><span>Quick trim</span><span>Full bridal package</span></div>
+    </div>
+    <div>
+      <p style="font-size:1.15rem; line-height:1.8; color:var(--text-muted);">A quick brow shape can be in and out in twenty minutes. A full bridal package can comfortably run the better part of an afternoon. Whichever end of that range you're planning for, calling ahead holds your chair.</p>
+      <a href="tel:+917490007445" class="cta-btn" style="margin-top:32px;">Call to Reserve →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STYLISTS -->
+<section id="stylists">
+  <div class="section-head reveal">
+    <span class="section-tag">Behind the Chair</span>
+    <h2>The names regulars ask for.</h2>
+    <p>A few of the stylists our guests come back to by name — pulled straight from what people tell us after their visit.</p>
+  </div>
+  <div class="stylists stagger">
+    <div class="stylist-card">
+      <div class="mark">F</div>
+      <h3>Faisal</h3>
+      <p>Guests consistently point to Faisal's precision on cuts and the finish he leaves a style with — the kind of detail regulars notice and mention by name.</p>
+      <span class="role">Hair &amp; Styling</span>
+    </div>
+    <div class="stylist-card">
+      <div class="mark">A</div>
+      <h3>Aman</h3>
+      <p>The go-to for hair and beard work — known among regulars for a consistent, modern standard visit after visit.</p>
+      <span class="role">Hair &amp; Grooming</span>
+    </div>
+    <div class="stylist-card">
+      <div class="mark">+</div>
+      <h3>The Full Team</h3>
+      <p>Skin specialists, bridal artists and therapists rounding out a team built to take one guest from consultation to finished look, start to end.</p>
+      <span class="role">Skin, Bridal &amp; Spa</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="testimonial-section">
+  <div class="section-head reveal">
+    <span class="section-tag">In Their Words</span>
+    <h2>1,094 reviews, one recurring theme.</h2>
+  </div>
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="t-card"><div class="stars">★★★★★</div><p>Consistently high standards from the styling team — a satisfying haircut, a genuinely pleasant space, and products that felt gentle rather than harsh.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>A calm, professional experience from start to finish — the hair spa in particular left hair feeling soft, nourished and properly cared for.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>The regular stop for hair and beard care — a modern, reliable standard that never seems to dip in quality.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>Bridal preparation that felt organised and unhurried, even with a packed schedule for the day.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>Consistently high standards from the styling team — a satisfying haircut, a genuinely pleasant space, and products that felt gentle rather than harsh.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>A calm, professional experience from start to finish — the hair spa in particular left hair feeling soft, nourished and properly cared for.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>The regular stop for hair and beard care — a modern, reliable standard that never seems to dip in quality.</p><div class="who">— Google Review</div></div>
+    <div class="t-card"><div class="stars">★★★★★</div><p>Bridal preparation that felt organised and unhurried, even with a packed schedule for the day.</p><div class="who">— Google Review</div></div>
+  </div>
+</section>
+
+<!-- VISIT / CONTACT -->
+<section class="visit-section" id="visit">
+  <div class="section-head reveal">
+    <span class="section-tag">Find Us</span>
+    <h2>Shop No. 5, Orchid Center.</h2>
+  </div>
+  <div class="visit-grid reveal">
+    <div>
+      <p class="addr-line">Shop No 5, Orchid Center, Ground Floor,<br>opp. Safal Parisar 1, South Bopal,<br>Bopal, Ahmedabad, Gujarat 380058</p>
+      <a href="https://maps.google.com/maps?ftid=0x395e9ba7d3f5ade3:0x73adf95b2cdb71e8" target="_blank" class="cta-btn">Get Directions →</a>
+      <div class="contact-list" style="margin-top:40px;">
+        <div class="row"><span class="lbl">Phone</span><a href="tel:+917490007445" class="val">074900 07445</a></div>
+        <div class="row"><span class="lbl">Rating</span><span class="val">4.6 / 5 · 1,094 reviews</span></div>
+      </div>
+    </div>
+    <table class="hours-table">
+      <tr><td>Monday</td><td>10:00 AM – 9:00 PM</td></tr>
+      <tr><td>Tuesday</td><td>10:00 AM – 9:00 PM</td></tr>
+      <tr class="today"><td>Wednesday</td><td>10:00 AM – 9:00 PM · Open now</td></tr>
+      <tr><td>Thursday</td><td>10:00 AM – 9:00 PM</td></tr>
+      <tr><td>Friday</td><td>10:00 AM – 9:00 PM</td></tr>
+      <tr><td>Saturday</td><td>10:00 AM – 9:00 PM</td></tr>
+      <tr><td>Sunday</td><td>10:00 AM – 9:00 PM</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Adron Salon Pvt Ltd — South Bopal, Ahmedabad</div>
+  <div>Shop No 5, Orchid Center · 074900 07445</div>
+</footer>
+
+<script>
+  // Scroll progress
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+
+    const header = document.getElementById('siteHeader');
+    if(h.scrollTop > 40){ header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open'); mobileNav.classList.remove('open');
+  }));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal, .stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Animated counters
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimal || 0);
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        current = target * eased;
+        el.textContent = current.toFixed(decimals) + suffix;
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+  // Duplicate marquee for seamless loop
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+</script>
+
+</body>
+</html>
